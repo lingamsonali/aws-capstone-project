@@ -11,8 +11,4 @@ variable "max_size" { type = number }
 variable "desired_capacity" { type = number }
 variable "private_subnets" { type = list(string) }
 variable "target_group_arns" { type = list(string) }
-variable "tomcat_version" {
-    type = string
-    default = "9.0.88"
-  
-}
+

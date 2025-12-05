@@ -18,7 +18,7 @@ resource "aws_lb_target_group" "my_tg" {
     vpc_id = var.vpc_id
     target_type = "instance"
     health_check {
-    path                = "/"
+    path                = "/hello-web-app/hello"
     protocol            = "HTTP"
     matcher             = "200"
     interval            = 30
@@ -29,7 +29,7 @@ resource "aws_lb_target_group" "my_tg" {
 }
 resource "aws_lb_listener" "alb_listner" {
         load_balancer_arn = aws_lb.my_alb.arn 
-        port = 8080
+        port = 80
         protocol = "HTTP"
         default_action {
           type = "forward"

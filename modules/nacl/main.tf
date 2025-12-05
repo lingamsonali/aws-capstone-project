@@ -14,9 +14,27 @@ resource "aws_network_acl" "public" {
   }
   ingress {
     protocol   = "tcp"
+    rule_no    = 102
+    action     = "allow"
+    cidr_block = "0.0.0.0/0"
+    from_port  = 80
+    to_port    = 80
+
+  }
+    ingress {
+    protocol   = "tcp"
+    rule_no    = 104
+    action     = "allow"
+    cidr_block = "0.0.0.0/0"
+    from_port  = 443
+    to_port    = 443
+
+  }
+  ingress {
+    protocol   = "tcp"
     rule_no    = 105
     action     = "allow"
-    cidr_block = var.vpc_cidr
+    cidr_block = "0.0.0.0/0"
     from_port  = 1024
     to_port    = 65535
 
@@ -47,8 +65,16 @@ resource "aws_network_acl" "public" {
     from_port  = 1024
     to_port    = 65535
   }
+   egress {
+    protocol   = "-1"
+    rule_no    = 300
+    action     = "allow"
+    cidr_block = "0.0.0.0/0"
+    from_port  = 0
+    to_port    = 0
+  }
   egress {
-  rule_no    = 300
+  rule_no    = 305
   protocol   = "tcp"
   action     = "allow"
   from_port  = 1024
@@ -67,7 +93,15 @@ resource "aws_network_acl" "public" {
 resource "aws_network_acl" "private" {
   vpc_id = var.vpc_id
 
-  
+    ingress {
+    protocol   = "tcp"
+    rule_no    = 145
+    action     = "allow"
+    cidr_block = "0.0.0.0/0"
+    from_port  = 1024
+    to_port    = 65535
+  }
+
 
   ingress {
     protocol   = "tcp"

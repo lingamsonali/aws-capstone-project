@@ -81,5 +81,18 @@ module "bastion_host" {
     security_group_ids =   [module.sg.bastion_host_sg]
     
 }
+module "rds" {
+  source = "./modules/rds"
+  primary_identifier = "my-rds"
+  primary_engine = "mysql"
+  primary_engineversion = "8.0.39"
+  primary_intance_class = "db.t3.micro"
+  primary_subnet_ids = module.vpc.private_subnet_ids
+  rds_sg_ids = [module.sg.rds_sg]
+  db_name = "mydb"
+  db_username = "admin"
+  db_password = "my-db12345"
 
+
+}
     

@@ -10,8 +10,13 @@ resource "aws_launch_template" "my_template" {
     
     user_data = base64encode(templatefile("${path.module}/userdata.tpl",
     {
-        efs_dns_name = var.efs_dns_name,
-        TOMCAT_VERSION = var.tomcat_version
+        efs_dns = var.efs_dns_name
+        s3_bucket = "sonali-maven0212"
+        s3_key = "artifacts/hello-web-app.war"
+        app_war_name = "hello-web-app.war"
+        tomcat_version = "9.0.96"
+
+
     }
     ))
 

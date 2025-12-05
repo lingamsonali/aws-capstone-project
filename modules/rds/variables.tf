@@ -10,7 +10,7 @@ variable "primary_engineversion" {
     type = string
   
 }
-variable "primary_intanceclass" {
+variable "primary_intance_class" {
     type = string
   
 }
@@ -32,4 +32,5 @@ variable "rds_sg_ids" {
     type = list(string)
   
 }
+
 
